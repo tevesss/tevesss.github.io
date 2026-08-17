@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabriel World</title>
+    <style>
+      :root {
+        --bg-1: #0d1520;
+        --bg-2: #121b2b;
+        --panel: rgba(21, 32, 44, 0.8);
+        --panel-strong: rgba(17, 24, 35, 0.95);
+        --grass: #69b84d;
+        --grass-dark: #3f8d2e;
+        --gold: #f3c86b;
+        --gold-strong: #e7a93a;
+        --sky: #82d4ff;
+        --text: #edf6ff;
+        --muted: #b9c9d9;
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background:
+          radial-gradient(circle at top, rgba(130, 212, 255, 0.18), transparent 30%),
+          linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 100%);
+        color: var(--text);
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+      }
+
+      .scene {
+        position: relative;
+        width: min(1100px, 100%);
+        min-height: 740px;
+        padding: 30px 28px 48px;
+        border: 2px solid rgba(255,255,255,0.08);
+        border-radius: 30px;
+        background: linear-gradient(180deg, rgba(16,22,31,0.82), rgba(12,18,26,0.92));
+        box-shadow: 0 26px 80px var(--shadow), inset 0 0 0 1px rgba(255,255,255,0.03);
+        overflow: hidden;
+      }
+
+      .scene::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(255,255,255,0.04), transparent 40%, rgba(105,184,77,0.08));
+        pointer-events: none;
+      }
+
+      .header {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 8px 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text);
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--grass), var(--grass-dark));
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.12), 0 8px 22px rgba(70, 146, 54, 0.45);
+        font-size: 1.2rem;
+      }
+
+      .nav {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: var(--muted);
+        padding: 10px 14px;
+        border-radius: 999px;
+        transition: 0.2s ease;
+      }
+
+      .nav a:hover {
+        background: rgba(255,255,255,0.04);
+        color: var(--text);
+      }
+
+      .hero {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 26px;
+        align-items: center;
+        min-height: 560px;
+        padding: 18px 10px 0;
+      }
+
+      .content {
+        padding: 10px 8px 10px 8px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(130, 212, 255, 0.07);
+        border: 1px solid rgba(130, 212, 255, 0.16);
+        color: #cfefff;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      h1 {
+        margin: 22px 0 14px;
+        font-size: clamp(2.7rem, 4vw, 5rem);
+        line-height: 0.98;
+        letter-spacing: -0.07em;
+      }
+
+      .highlight {
+        background: linear-gradient(180deg, #fff2b5, #ffd168 22%, #f0b54a 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .subtitle {
+        max-width: 560px;
+        margin: 0 0 30px;
+        font-size: 1.06rem;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+
+      .button {
+        appearance: none;
+        border: none;
+        cursor: pointer;
+        padding: 16px 28px;
+        border-radius: 16px;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        transition: transform 0.18s ease, box-shadow 0.2s ease;
+        box-shadow: 0 16px 28px rgba(0,0,0,0.2);
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .primary {
+        color: #112128;
+        background: linear-gradient(180deg, #ffe7a4, #f1b64f);
+      }
+
+      .secondary {
+        color: var(--text);
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .content-panels {
+        margin-top: 28px;
+      }
+
+      .info-panel {
+        display: none;
+        padding: 20px 18px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.06);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+      }
+
+      .info-panel.active {
+        display: block;
+      }
+
+      .info-panel h2 {
+        margin: 0 0 12px;
+        font-size: 1.5rem;
+      }
+
+      .info-panel p {
+        margin: 0 0 14px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+      }
+
+      .info-item {
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.06);
+      }
+
+      .info-item strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #fff8d3;
+      }
+
+      .stat {
+        min-width: 130px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.06);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.8rem;
+        margin-bottom: 6px;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .visual {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+      }
+
+      .card {
+        position: relative;
+        width: min(100%, 410px);
+        min-height: 470px;
+        border-radius: 30px;
+        background: linear-gradient(180deg, rgba(141,196,255,0.18), rgba(16,23,30,0.6));
+        border: 1px solid rgba(255,255,255,0.08);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 28px 65px rgba(0,0,0,0.38);
+        padding: 18px;
+      }
+
+      .screen {
+        position: relative;
+        height: 100%;
+        min-height: 430px;
+        border-radius: 24px;
+        overflow: hidden;
+        background: linear-gradient(180deg, #84d7ff 0%, #d5f2ff 36%, #5cc853 36%, #3b9d35 100%);
+      }
+
+      .sun {
+        position: absolute;
+        top: 42px;
+        right: 52px;
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff7c7 0%, #f5d979 60%, #f0b94f 100%);
+        box-shadow: 0 0 22px rgba(255, 224, 109, 0.8);
+      }
+
+      .cloud {
+        position: absolute;
+        background: rgba(255,255,255,0.85);
+        border-radius: 999px;
+      }
+
+      .cloud::before, .cloud::after {
+        content: "";
+        position: absolute;
+        background: rgba(255,255,255,0.85);
+        border-radius: 50%;
+      }
+
+      .cloud.c1 {
+        top: 78px;
+        left: 40px;
+        width: 110px;
+        height: 26px;
+      }
+
+      .cloud.c1::before {
+        width: 34px;
+        height: 34px;
+        left: 12px;
+        bottom: 10px;
+      }
+
+      .cloud.c1::after {
+        width: 42px;
+        height: 42px;
+        right: 18px;
+        bottom: 8px;
+      }
+
+      .cloud.c2 {
+        top: 126px;
+        left: 170px;
+        width: 92px;
+        height: 24px;
+      }
+
+      .cloud.c2::before {
+        width: 28px;
+        height: 28px;
+        left: 12px;
+        bottom: 8px;
+      }
+
+      .cloud.c2::after {
+        width: 36px;
+        height: 36px;
+        right: 16px;
+        bottom: 10px;
+      }
+
+      .ground {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 130px;
+        background: linear-gradient(180deg, #76c35c, #3f8d2e);
+      }
+
+      .grass-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 116px;
+        height: 18px;
+        background: repeating-linear-gradient(
+          90deg,
+          #6bce58 0,
+          #6bce58 18px,
+          #79d669 18px,
+          #79d669 36px
+        );
+      }
+
+      .tree {
+        position: absolute;
+        bottom: 118px;
+        left: 52px;
+        width: 70px;
+        height: 140px;
+      }
+
+      .tree .trunk {
+        position: absolute;
+        left: 31px;
+        bottom: 0;
+        width: 8px;
+        height: 52px;
+        background: #7a4b2b;
+        border-radius: 5px;
+      }
+
+      .tree .leaf {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--grass);
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.05);
+      }
+
+      .tree .leaf.l1 { bottom: 42px; width: 56px; height: 40px; }
+      .tree .leaf.l2 { bottom: 70px; left: 24px; width: 46px; height: 36px; }
+      .tree .leaf.l3 { bottom: 70px; left: 56px; width: 46px; height: 36px; }
+
+      .tree.t2 { left: 300px; bottom: 116px; transform: scale(0.9); }
+      .tree.t3 { left: 235px; bottom: 120px; transform: scale(0.7); }
+
+      .panel {
+        position: absolute;
+        right: 24px;
+        top: 192px;
+        width: 170px;
+        padding: 14px 14px 12px;
+        border-radius: 18px;
+        background: rgba(20, 35, 48, 0.76);
+        border: 1px solid rgba(255,255,255,0.08);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 18px 30px rgba(0,0,0,0.22);
+      }
+
+      .panel h3 {
+        margin: 0 0 6px;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #cfefff;
+      }
+
+      .mini-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 10px;
+        padding: 10px 10px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.04);
+      }
+
+      .mini-badge {
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        background: linear-gradient(180deg, #ffe49b, #ecb548);
+      }
+
+      @media (max-width: 820px) {
+        .scene {
+          padding: 20px 18px 28px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .brand { font-size: 0.85rem; }
+
+        .content { padding-top: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="scene">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-mark">✦</span>
+          <span>Gabriel World</span>
+        </div>
+
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#" class="nav-link" data-target="inicio-panel">Inicio</a>
+          <a href="#" class="nav-link" data-target="texturas-panel">Recursos</a>
+          <a href="#" class="nav-link" data-target="mods-panel">Mods</a>
+          <a href="#" class="nav-link" data-target="inicio-panel">Contacto</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="content">
+          <div class="tag">Minecraft • Mods • Texturas</div>
+
+          <h1>
+            Descubre tu <span class="highlight">pack perfecto</span>
+            para jugar.
+          </h1>
+
+          <p class="subtitle">
+            Explora recursos, mods y texturas cuidadosamente seleccionados para una experiencia visual
+            increíble en Minecraft. Todo pensado para darle un toque único, épico y totalmente personal.
+          </p>
+
+          <div class="actions">
+            <button class="button primary section-btn" data-target="recursos-panel">Recursos</button>
+            <button class="button secondary section-btn" data-target="mods-panel">Mods</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>20+</strong>
+              <span>Recursos</span>
+            </div>
+            <div class="stat">
+              <strong>12</strong>
+              <span>Mods</span>
+            </div>
+            <div class="stat">
+              <strong>4K</strong>
+              <span>Visuales</span>
+            </div>
+          </div>
+
+          <div class="content-panels">
+            <div class="info-panel active" id="inicio-panel">
+              <h2>Inicio</h2>
+              <p>Bienvenido a Gabriel World, una experiencia para explorar packs, shaders y mods que mejoran cada partida.</p>
+              <div class="info-grid">
+                <div class="info-item">
+                  <strong>Texturas</strong>
+                  <span>Diseños detallados y más realistas.</span>
+                </div>
+                <div class="info-item">
+                  <strong>Shaders</strong>
+                  <span>Luces, sombras y belleza visual.</span>
+                </div>
+                <div class="info-item">
+                  <strong>Mods</strong>
+                  <span>Funciones extra para jugar mejor.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-panel" id="recursos-panel">
+              <h2>Recursos</h2>
+              <p>Descubre packs de textura, mapas, música, iconos y mejoras visuales para darle estilo a tu mundo.</p>
+              <div class="info-grid">
+                <div class="info-item"><strong>Texture Pack</strong><span>Optimizado para 1.20</span></div>
+                <div class="info-item"><strong>Shaders</strong><span>Iluminación natural y contrastes</span></div>
+                <div class="info-item"><strong>UI Pack</strong><span>Interfaz moderna y clara</span></div>
+              </div>
+            </div>
+
+            <div class="info-panel" id="mods-panel">
+              <h2>Mods</h2>
+              <p>Mejora tu experiencia con mods de calidad: automineras, optimización, nuevas mecánicas y más contenido.</p>
+              <div class="info-grid">
+                <div class="info-item"><strong>Optifine</strong><span>Rendimiento y shaders</span></div>
+                <div class="info-item"><strong>JourneyMap</strong><span>Mapas y localización</span></div>
+                <div class="info-item"><strong>Just Enough Items</strong><span>Recetas y materiales</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Ilustración de Minecraft">
+          <div class="card">
+            <div class="screen">
+              <div class="sun"></div>
+              <div class="cloud c1"></div>
+              <div class="cloud c2"></div>
+
+              <div class="panel">
+                <h3>Pack</h3>
+                <div class="mini-card">
+                  <span>Texturas</span>
+                  <span class="mini-badge"></span>
+                </div>
+                <div class="mini-card">
+                  <span>Shaders</span>
+                  <span class="mini-badge"></span>
+                </div>
+              </div>
+
+              <div class="tree t1">
+                <div class="leaf l1"></div>
+                <div class="leaf l2"></div>
+                <div class="leaf l3"></div>
+                <div class="trunk"></div>
+              </div>
+
+              <div class="tree t2">
+                <div class="leaf l1"></div>
+                <div class="leaf l2"></div>
+                <div class="leaf l3"></div>
+                <div class="trunk"></div>
+              </div>
+
+              <div class="tree t3">
+                <div class="leaf l1"></div>
+                <div class="leaf l2"></div>
+                <div class="leaf l3"></div>
+                <div class="trunk"></div>
+              </div>
+
+              <div class="grass-line"></div>
+              <div class="ground"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const panels = document.querySelectorAll('.info-panel');
+      const buttons = document.querySelectorAll('.section-btn');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function showPanel(targetId) {
+        panels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === targetId);
+        });
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          showPanel(button.dataset.target);
+        });
+      });
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          showPanel(link.dataset.target);
+        });
+      });
+    </script>
+  </body>
+</html>
